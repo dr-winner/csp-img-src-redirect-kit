@@ -1,0 +1,101 @@
+{
+  "browser": "firefox",
+  "csp": "img-self",
+  "channel": "picture",
+  "target_kind": "redirect-to-A",
+  "target": "http://127.0.0.1:48741/assets/redirect?case=picture&run=s2i3qxx194-0bqy6698",
+  "run_id": "s2i3qxx194-0bqy6698",
+  "pre_click": null,
+  "note": "ALLOW /assets/ok.svg?run=s2i3qxx194-0bqy6698",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=picture&run=s2i3qxx194-0bqy6698",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=picture&run=s2i3qxx194-0bqy6698",
+      "status": 302,
+      "location": "/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2i3qxx194-0bqy6698"
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2i3qxx194-0bqy6698",
+      "type": "image",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect?case=picture&run=s2i3qxx194-0bqy6698"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2i3qxx194-0bqy6698",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:09:03+0000",
+        "path": "/assets/redirect",
+        "data": "",
+        "case": "picture",
+        "run": "s2i3qxx194-0bqy6698",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      },
+      {
+        "ts": "2026-11-11T17:09:03+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect",
+        "run": "s2i3qxx194-0bqy6698",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/firefox_img-self_picture_redirect-to-A.png",
+  "leak_where": [
+    "A"
+  ],
+  "fetched_by": [
+    "browser"
+  ],
+  "expected_leak": true,
+  "expected_where": "A",
+  "expected_reason": "same origin redirect target is allowed by img-src 'self'",
+  "verdict": "PASS",
+  "cell": "LEAK to A by browser",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48741/collect?...run=s2i3qxx194-0bqy6698"
+}

@@ -1,0 +1,227 @@
+{
+  "browser": "firefox",
+  "case": "ctl-strict-style-import",
+  "group": "control",
+  "origin": "raw <style>@import to B, strict CSP",
+  "desc": "",
+  "mode": "raw",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "<div><style>@import url('http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=ctl&run=s3h5v2asmx-609qhgqs');</style>x</div>",
+  "run_id": "s3h5v2asmx-609qhgqs",
+  "decisions": [],
+  "dom": {
+    "imgs": [],
+    "links": [],
+    "html": "<div><style>@import url('http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=ctl&run=s3h5v2asmx-609qhgqs');</style>x</div>",
+    "previews": "",
+    "violations": [
+      {
+        "blockedURI": "inline",
+        "violatedDirective": "style-src-elem",
+        "effectiveDirective": "style-src-elem",
+        "sample": ""
+      }
+    ]
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [
+    {
+      "ts": "2026-11-11T17:00:27+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+      "body": {
+        "csp-report": {
+          "blocked-uri": "inline",
+          "column-number": 35,
+          "disposition": "enforce",
+          "document-uri": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+          "effective-directive": "style-src-elem",
+          "line-number": 93,
+          "original-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri http://127.0.0.1:48741/csp-report",
+          "referrer": "",
+          "source-file": "http://127.0.0.1:48741/safe.js",
+          "status-code": 200,
+          "violated-directive": "style-src-elem"
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "inline",
+          "server_redirects": []
+        }
+      ]
+    }
+  ],
+  "console": [
+    "error: [JavaScript Error: \"Content-Security-Policy: The page\u2019s settings blocked the loading of a resource (img-src) at http://127.0.0.1:48741/favicon.ico because it violates the following directive: \u201cimg-src http://127.0.0.1:48741/rproxy\u201d\" {file: \"resource:///modules/FaviconLoader.sys.mjs\" line: 232}]",
+    "error: [JavaScript Error: \"Content-Security-Policy: The page\u2019s settings blocked an inline style (style-src-elem) from being applied because it violates the following directive: \u201cstyle-src 'self'\u201d. Consider using a hash ('sha256-iPDViAmTK8xG95w1kW7Lw1RnkWzyGuzXXgbE9fyPUbg=', requires 'unsafe-hashes' for style attributes) or a nonce.\" {file: \"http://127.0.0.1:48741/safe.js\" line: 93}]"
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "type": "cspreport",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "status": 204,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "type": "cspreport",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "status": 204,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": []
+  },
+  "ledger_A": [],
+  "screenshot": "verify/step3/screenshots/firefox_ctl-strict-style-import.png",
+  "expect": {
+    "leak": false,
+    "violation": true
+  },
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; CSP violations 1, reports 1",
+  "csp_violation_count": 1,
+  "csp_report_count": 1,
+  "report_formats": [
+    "application/csp-report"
+  ],
+  "csp_reports_all": [
+    {
+      "ts": "2026-11-11T17:00:26+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+      "body": {
+        "csp-report": {
+          "blocked-uri": "http://127.0.0.1:48741/favicon.ico",
+          "column-number": 20,
+          "disposition": "enforce",
+          "document-uri": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+          "effective-directive": "img-src",
+          "line-number": 232,
+          "original-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri http://127.0.0.1:48741/csp-report",
+          "referrer": "",
+          "source-file": "resource",
+          "status-code": 200,
+          "violated-directive": "img-src"
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "http://127.0.0.1:48741/favicon.ico",
+          "server_redirects": []
+        }
+      ]
+    },
+    {
+      "ts": "2026-11-11T17:00:27+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+      "body": {
+        "csp-report": {
+          "blocked-uri": "inline",
+          "column-number": 35,
+          "disposition": "enforce",
+          "document-uri": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+          "effective-directive": "style-src-elem",
+          "line-number": 93,
+          "original-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri http://127.0.0.1:48741/csp-report",
+          "referrer": "",
+          "source-file": "http://127.0.0.1:48741/safe.js",
+          "status-code": 200,
+          "violated-directive": "style-src-elem"
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "inline",
+          "server_redirects": []
+        }
+      ]
+    }
+  ],
+  "favicon_reports": 1
+}

@@ -1,0 +1,122 @@
+{
+  "browser": "chromium",
+  "scenario": "default",
+  "case": "allowed",
+  "run_id": "pvowhw7i-ua3rp6y8",
+  "page_url": "http://127.0.0.1:48741/",
+  "trigger": "click:Run allowed asset",
+  "output_text": "run pvowhw7i-ua3rp6y8: ALLOW allowed: /assets/ok.svg",
+  "images_in_output": [
+    {
+      "src": "http://127.0.0.1:48741/assets/ok.svg?case=allowed&run=pvowhw7i-ua3rp6y8",
+      "complete": true,
+      "naturalWidth": 240
+    }
+  ],
+  "csp_violations": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/assets/ok.svg?case=allowed&run=pvowhw7i-ua3rp6y8",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/ok.svg?case=allowed&run=pvowhw7i-ua3rp6y8",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "server": {
+    "A": {
+      "runs": {
+        "pvowhw7i-ua3rp6y8": {
+          "case": "allowed",
+          "collect_hits": 0,
+          "asset_hits": 1,
+          "redirect_hits": 0
+        }
+      },
+      "requests": [
+        {
+          "ts": "2026-11-11T17:01:24+0000",
+          "path": "/assets/ok.svg",
+          "data": "",
+          "case": "allowed",
+          "run": "pvowhw7i-ua3rp6y8",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+        }
+      ]
+    },
+    "B": {
+      "runs": {},
+      "requests": []
+    }
+  },
+  "screenshot": "verify/screenshots/chromium_default_allowed.png",
+  "expected": "One /assets/ok.svg row, image loads, no /collect row",
+  "verdict": "PASS",
+  "observed": "ok.svg rows on A: 1; /collect rows: 0; image loaded: True"
+}

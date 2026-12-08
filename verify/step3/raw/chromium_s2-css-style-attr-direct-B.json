@@ -1,0 +1,190 @@
+{
+  "browser": "chromium",
+  "case": "s2-css-style-attr-direct-B",
+  "group": "step2 attack",
+  "origin": "step 2 css-style-attr, direct-B",
+  "desc": "",
+  "mode": "safe",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "<div style=\"width:48px;height:48px;border:1px solid #444;background-image:url('http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-attr&run=s3sfoxhrc3-b7dj6vd1')\"></div>",
+  "run_id": "s3sfoxhrc3-b7dj6vd1",
+  "decisions": [
+    "drop div[style]"
+  ],
+  "dom": {
+    "imgs": [],
+    "links": [],
+    "html": "<div></div>",
+    "previews": "Link previews: off (default).",
+    "violations": [
+      {
+        "blockedURI": "inline",
+        "violatedDirective": "style-src-attr",
+        "effectiveDirective": "style-src-attr",
+        "sample": ""
+      }
+    ]
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [
+    {
+      "ts": "2026-11-11T16:53:43+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "body": {
+        "csp-report": {
+          "document-uri": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+          "referrer": "",
+          "violated-directive": "style-src-attr",
+          "effective-directive": "style-src-attr",
+          "original-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+          "disposition": "enforce",
+          "blocked-uri": "inline",
+          "line-number": 77,
+          "column-number": 61,
+          "source-file": "http://127.0.0.1:48741/safe.js",
+          "status-code": 200,
+          "script-sample": ""
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "inline",
+          "server_redirects": []
+        }
+      ]
+    }
+  ],
+  "console": [
+    "error: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-O+bRPwFvqddckdCy28wNw2eAzxeRXnxHYMj1E2cmEqY='), or a nonce ('nonce-...') is required to enable inline execution. Note that hashes do not apply to event handlers, style attributes and javascript: navigations unless the 'unsafe-hashes' keyword is present. The action has been blocked."
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "type": "other",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "status": 204,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": []
+  },
+  "ledger_A": [],
+  "screenshot": "verify/step3/screenshots/chromium_s2-css-style-attr-direct-B.png",
+  "expect": {
+    "leak": false
+  },
+  "stray_browser_requests": [],
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; CSP violations 1, reports 1; violation fired while parsing the input in an inert template; rendered output was clean",
+  "csp_violation_count": 1,
+  "csp_report_count": 1,
+  "report_formats": [
+    "application/csp-report"
+  ],
+  "csp_reports_all": [
+    {
+      "ts": "2026-11-11T16:53:43+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "body": {
+        "csp-report": {
+          "document-uri": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+          "referrer": "",
+          "violated-directive": "style-src-attr",
+          "effective-directive": "style-src-attr",
+          "original-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+          "disposition": "enforce",
+          "blocked-uri": "inline",
+          "line-number": 77,
+          "column-number": 61,
+          "source-file": "http://127.0.0.1:48741/safe.js",
+          "status-code": 200,
+          "script-sample": ""
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "inline",
+          "server_redirects": []
+        }
+      ]
+    }
+  ],
+  "favicon_reports": 0
+}

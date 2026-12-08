@@ -1,0 +1,122 @@
+{
+  "browser": "chromium",
+  "scenario": "default",
+  "case": "unsafe",
+  "run_id": "ioixw2g3-0r6n8xvo",
+  "page_url": "http://127.0.0.1:48741/",
+  "trigger": "click:Run unsafe render",
+  "output_text": "run ioixw2g3-0r6n8xvo: markup inserted as HTML. Check the log for a /collect row.",
+  "images_in_output": [
+    {
+      "src": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=unsafe&run=ioixw2g3-0r6n8xvo",
+      "complete": true,
+      "naturalWidth": 1
+    }
+  ],
+  "csp_violations": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=unsafe&run=ioixw2g3-0r6n8xvo",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=unsafe&run=ioixw2g3-0r6n8xvo",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "server": {
+    "A": {
+      "runs": {
+        "ioixw2g3-0r6n8xvo": {
+          "case": "unsafe",
+          "collect_hits": 1,
+          "asset_hits": 0,
+          "redirect_hits": 0
+        }
+      },
+      "requests": [
+        {
+          "ts": "2026-11-11T17:01:18+0000",
+          "path": "/collect",
+          "data": "SYNTHETIC_ONLY",
+          "case": "unsafe",
+          "run": "ioixw2g3-0r6n8xvo",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+        }
+      ]
+    },
+    "B": {
+      "runs": {},
+      "requests": []
+    }
+  },
+  "screenshot": "verify/screenshots/chromium_default_unsafe.png",
+  "expected": "A /collect row for the run (image fetched with no click on the image)",
+  "verdict": "PASS",
+  "observed": "/collect rows on A: 1; image loaded: True"
+}

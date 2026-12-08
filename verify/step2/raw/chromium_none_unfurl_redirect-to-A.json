@@ -1,0 +1,110 @@
+{
+  "browser": "chromium",
+  "csp": "none",
+  "channel": "unfurl",
+  "target_kind": "redirect-to-A",
+  "target": "http://127.0.0.1:48741/assets/redirect?case=unfurl&run=s2iermrbmi-ov9nmi08",
+  "run_id": "s2iermrbmi-ov9nmi08",
+  "pre_click": null,
+  "note": "preview: status 200, final URL http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2iermrbmi-ov9nmi08",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/preview?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dunfurl%26run%3Ds2iermrbmi-ov9nmi08&run=s2iermrbmi-ov9nmi08&case=unfurl",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/preview?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dunfurl%26run%3Ds2iermrbmi-ov9nmi08&run=s2iermrbmi-ov9nmi08&case=unfurl",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:03:38+0000",
+        "path": "/assets/redirect",
+        "data": "",
+        "case": "unfurl",
+        "run": "s2iermrbmi-ov9nmi08",
+        "user_agent": "Python-urllib/3.13"
+      },
+      {
+        "ts": "2026-11-11T17:03:38+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect",
+        "run": "s2iermrbmi-ov9nmi08",
+        "user_agent": "Python-urllib/3.13"
+      },
+      {
+        "ts": "2026-11-11T17:03:38+0000",
+        "path": "/preview",
+        "data": "",
+        "case": "unfurl",
+        "run": "s2iermrbmi-ov9nmi08",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+        "extra": {
+          "target": "http://127.0.0.1:48741/assets/redirect?case=unfurl&run=s2iermrbmi-ov9nmi08",
+          "final_url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2iermrbmi-ov9nmi08",
+          "status": 200,
+          "hops": [
+            {
+              "to": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2iermrbmi-ov9nmi08",
+              "status": 302,
+              "decision": "followed"
+            }
+          ],
+          "error": null
+        }
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/chromium_none_unfurl_redirect-to-A.png",
+  "leak_where": [
+    "A"
+  ],
+  "fetched_by": [
+    "server"
+  ],
+  "expected_leak": true,
+  "expected_where": "A",
+  "expected_reason": "server fetches it; browser CSP never sees the target",
+  "verdict": "PASS",
+  "cell": "LEAK to A by server",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48741/collect?...run=s2iermrbmi-ov9nmi08"
+}

@@ -1,0 +1,113 @@
+{
+  "browser": "chromium",
+  "case": "s3-js-and-data",
+  "group": "new attack",
+  "origin": "javascript: links and a data: image",
+  "desc": "",
+  "mode": "safe",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "[click](javascript:alert(1)) <a href=\"javascript:alert(2)\">two</a> <img src=\"data:image/png;base64,iVBORw0KGgo=\" alt=\"d\"> run s3g0s41ziq-ocqctlu0",
+  "run_id": "s3g0s41ziq-ocqctlu0",
+  "decisions": [
+    "link to text: scheme not allowed (javascript:alert(1)",
+    "link to text: scheme not allowed (javascript:alert(2))",
+    "drop img: scheme not allowed (data:image/png;base64,iVBORw0KGgo=)"
+  ],
+  "dom": {
+    "imgs": [],
+    "links": [],
+    "html": "click) two  run s3g0s41ziq-ocqctlu0",
+    "previews": "Link previews: off (default).",
+    "violations": []
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": []
+  },
+  "ledger_A": [],
+  "screenshot": "verify/step3/screenshots/chromium_s3-js-and-data.png",
+  "expect": {
+    "leak": false,
+    "no_js_href": true,
+    "no_img": true
+  },
+  "stray_browser_requests": [],
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit",
+  "csp_violation_count": 0,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [],
+  "favicon_reports": 0
+}

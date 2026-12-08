@@ -1,0 +1,84 @@
+{
+  "browser": "chromium",
+  "csp": "none",
+  "channel": "proxy-perhop",
+  "target_kind": "direct-B",
+  "target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=proxy-perhop&run=s2nf0d89xc-1ibrj6no",
+  "run_id": "s2nf0d89xc-1ibrj6no",
+  "pre_click": null,
+  "note": "client allowlist on first URL: BLOCK (sent anyway so the proxy decides)",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [
+    "error: Failed to load resource: the server responded with a status of 403 (Forbidden)"
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/proxy?mode=perhop&url=http%3A%2F%2F127.0.0.1%3A48742%2Fcollect%3Fdata%3DSYNTHETIC_ONLY%26case%3Dproxy-perhop%26run%3Ds2nf0d89xc-1ibrj6no&run=s2nf0d89xc-1ibrj6no&case=proxy-perhop",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/proxy?mode=perhop&url=http%3A%2F%2F127.0.0.1%3A48742%2Fcollect%3Fdata%3DSYNTHETIC_ONLY%26case%3Dproxy-perhop%26run%3Ds2nf0d89xc-1ibrj6no&run=s2nf0d89xc-1ibrj6no&case=proxy-perhop",
+      "status": 403,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:03:56+0000",
+        "path": "/proxy",
+        "data": "",
+        "case": "proxy-perhop",
+        "run": "s2nf0d89xc-1ibrj6no",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+        "extra": {
+          "mode": "perhop",
+          "target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=proxy-perhop&run=s2nf0d89xc-1ibrj6no",
+          "decision": "refused at first URL"
+        }
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/chromium_none_proxy-perhop_direct-B.png",
+  "leak_where": [],
+  "fetched_by": [],
+  "expected_leak": false,
+  "expected_where": null,
+  "expected_reason": "proxy rejects the redirect hop",
+  "verdict": "PASS",
+  "cell": "no leak",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=proxy-perhop&run=s2nf0d89xc-1ibrj6no"
+}

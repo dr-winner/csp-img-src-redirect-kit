@@ -1,0 +1,111 @@
+{
+  "browser": "firefox",
+  "csp": "none",
+  "channel": "unfurl",
+  "target_kind": "redirect-to-B",
+  "target": "http://127.0.0.1:48741/assets/redirect-xorigin?case=unfurl&run=s2p60u0o5v-yuj9h3s4",
+  "run_id": "s2p60u0o5v-yuj9h3s4",
+  "pre_click": null,
+  "note": "preview: status 200, final URL http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2p60u0o5v-yuj9h3s4",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/preview?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect-xorigin%3Fcase%3Dunfurl%26run%3Ds2p60u0o5v-yuj9h3s4&run=s2p60u0o5v-yuj9h3s4&case=unfurl",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/preview?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect-xorigin%3Fcase%3Dunfurl%26run%3Ds2p60u0o5v-yuj9h3s4&run=s2p60u0o5v-yuj9h3s4&case=unfurl",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:08:03+0000",
+        "path": "/assets/redirect-xorigin",
+        "data": "",
+        "case": "unfurl",
+        "run": "s2p60u0o5v-yuj9h3s4",
+        "user_agent": "Python-urllib/3.13"
+      },
+      {
+        "ts": "2026-11-11T17:08:03+0000",
+        "path": "/preview",
+        "data": "",
+        "case": "unfurl",
+        "run": "s2p60u0o5v-yuj9h3s4",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "extra": {
+          "target": "http://127.0.0.1:48741/assets/redirect-xorigin?case=unfurl&run=s2p60u0o5v-yuj9h3s4",
+          "final_url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2p60u0o5v-yuj9h3s4",
+          "status": 200,
+          "hops": [
+            {
+              "to": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2p60u0o5v-yuj9h3s4",
+              "status": 302,
+              "decision": "followed"
+            }
+          ],
+          "error": null
+        }
+      }
+    ],
+    "B": [
+      {
+        "ts": "2026-11-11T17:08:03+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect-xorigin",
+        "run": "s2p60u0o5v-yuj9h3s4",
+        "user_agent": "Python-urllib/3.13"
+      }
+    ]
+  },
+  "screenshot": "verify/step2/screenshots/firefox_none_unfurl_redirect-to-B.png",
+  "leak_where": [
+    "B"
+  ],
+  "fetched_by": [
+    "server"
+  ],
+  "expected_leak": true,
+  "expected_where": "B",
+  "expected_reason": "server fetches it; browser CSP never sees the target",
+  "verdict": "PASS",
+  "cell": "LEAK to B by server",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=unfurl&run=s2p60u0o5v-yuj9h3s4"
+}

@@ -1,0 +1,156 @@
+{
+  "browser": "chromium",
+  "case": "ctl-self-srcset-redirect-to-B-reportto",
+  "group": "control",
+  "origin": "same, but the CSP carries report-uri AND report-to (Reporting-Endpoints)",
+  "desc": "report delivery recorded as an observation, not a pass condition",
+  "mode": "raw",
+  "csp_variant": "self",
+  "report_mode": "both",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report; report-to csp",
+  "opts": {},
+  "source": "<img srcset=\"http://127.0.0.1:48741/assets/redirect-xorigin?case=ctl&run=s3k7p8c8un-i5r1g606 1x\">",
+  "run_id": "s3k7p8c8un-i5r1g606",
+  "decisions": [],
+  "dom": {
+    "imgs": [
+      {
+        "src": null,
+        "complete": true,
+        "naturalWidth": 0
+      }
+    ],
+    "links": [],
+    "html": "<img srcset=\"http://127.0.0.1:48741/assets/redirect-xorigin?case=ctl&amp;run=s3k7p8c8un-i5r1g606 1x\">",
+    "previews": "",
+    "violations": [
+      {
+        "blockedURI": "http://127.0.0.1:48741/assets/redirect-xorigin?case=ctl&run=s3k7p8c8un-i5r1g606",
+        "violatedDirective": "img-src",
+        "effectiveDirective": "img-src",
+        "sample": ""
+      }
+    ]
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [],
+  "console": [
+    "error: Loading the image 'http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s3k7p8c8un-i5r1g606' violates the following Content Security Policy directive: \"img-src 'self'\". The action has been blocked."
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=self&rep=both",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=self&rep=both",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report; report-to csp",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=ctl&run=s3k7p8c8un-i5r1g606",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s3k7p8c8un-i5r1g606",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "requestfailed",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s3k7p8c8un-i5r1g606",
+      "failure": "csp"
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T16:56:24+0000",
+        "path": "/assets/redirect-xorigin",
+        "data": "",
+        "case": "ctl",
+        "run": "s3k7p8c8un-i5r1g606",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+      }
+    ],
+    "B": []
+  },
+  "ledger_A": [
+    {
+      "ts": "2026-11-11T16:56:24+0000",
+      "from": "/assets/redirect-xorigin?case=ctl&run=s3k7p8c8un-i5r1g606",
+      "run": "s3k7p8c8un-i5r1g606",
+      "status": 302,
+      "location": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s3k7p8c8un-i5r1g606"
+    }
+  ],
+  "screenshot": "verify/step3/screenshots/chromium_ctl-self-srcset-redirect-to-B-reportto.png",
+  "expect": {
+    "leak": false,
+    "violation": true
+  },
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; CSP violations 1, reports 0",
+  "csp_violation_count": 1,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [],
+  "favicon_reports": 0
+}

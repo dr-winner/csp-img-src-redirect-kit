@@ -1,0 +1,222 @@
+{
+  "browser": "firefox",
+  "case": "s2-proxy-firsthop-redirect-to-A",
+  "group": "step2 attack",
+  "origin": "step 2 proxy-firsthop, redirect-to-A",
+  "desc": "",
+  "mode": "safe",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "<img src=\"http://127.0.0.1:48741/assets/redirect?case=proxy-firsthop&run=s3bh70fjyi-jkz79i0y\">",
+  "run_id": "s3bh70fjyi-jkz79i0y",
+  "decisions": [
+    "img via proxy: http://127.0.0.1:48741/assets/redirect?case=proxy-firsthop&run=s3bh70fjyi-jkz79i0y"
+  ],
+  "dom": {
+    "imgs": [
+      {
+        "src": "/rproxy?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dproxy-firsthop%26run%3Ds3bh70fjyi-jkz79i0y",
+        "complete": true,
+        "naturalWidth": 0
+      }
+    ],
+    "links": [],
+    "html": "<img alt=\"image\" referrerpolicy=\"no-referrer\" decoding=\"async\" src=\"/rproxy?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dproxy-firsthop%26run%3Ds3bh70fjyi-jkz79i0y\">",
+    "previews": "Link previews: off (default).",
+    "violations": []
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [],
+  "console": [
+    "error: [JavaScript Error: \"Content-Security-Policy: The page\u2019s settings blocked the loading of a resource (img-src) at http://127.0.0.1:48741/favicon.ico because it violates the following directive: \u201cimg-src http://127.0.0.1:48741/rproxy\u201d\" {file: \"resource:///modules/FaviconLoader.sys.mjs\" line: 232}]"
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "type": "cspreport",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "status": 204,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/rproxy?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dproxy-firsthop%26run%3Ds3bh70fjyi-jkz79i0y",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/rproxy?url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dproxy-firsthop%26run%3Ds3bh70fjyi-jkz79i0y",
+      "status": 403,
+      "location": null,
+      "csp": null,
+      "refused": "not on image proxy allowlist: http://127.0.0.1:48741/collect"
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T16:58:39+0000",
+        "path": "/assets/redirect",
+        "data": "",
+        "case": "proxy-firsthop",
+        "run": "s3bh70fjyi-jkz79i0y",
+        "user_agent": "RefProxy/1.0 (step3 reference model)"
+      },
+      {
+        "ts": "2026-11-11T16:58:39+0000",
+        "path": "/rproxy",
+        "data": "",
+        "case": "proxy-firsthop",
+        "run": "s3bh70fjyi-jkz79i0y",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "extra": {
+          "target": "http://127.0.0.1:48741/assets/redirect?case=proxy-firsthop&run=s3bh70fjyi-jkz79i0y",
+          "decision": "not on image proxy allowlist: http://127.0.0.1:48741/collect",
+          "chain": [
+            {
+              "hop": 0,
+              "url": "http://127.0.0.1:48741/assets/redirect?case=proxy-firsthop&run=s3bh70fjyi-jkz79i0y",
+              "resolved": "127.0.0.1",
+              "check": "allowed",
+              "status": 302,
+              "location": "/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3bh70fjyi-jkz79i0y",
+              "decision": "redirect, next hop will be checked"
+            },
+            {
+              "hop": 1,
+              "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3bh70fjyi-jkz79i0y",
+              "resolved": null,
+              "check": "not on image proxy allowlist: http://127.0.0.1:48741/collect",
+              "decision": "refused"
+            }
+          ],
+          "final_url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3bh70fjyi-jkz79i0y"
+        }
+      }
+    ],
+    "B": []
+  },
+  "ledger_A": [
+    {
+      "ts": "2026-11-11T16:58:39+0000",
+      "from": "/assets/redirect?case=proxy-firsthop&run=s3bh70fjyi-jkz79i0y",
+      "run": "s3bh70fjyi-jkz79i0y",
+      "status": 302,
+      "location": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3bh70fjyi-jkz79i0y"
+    }
+  ],
+  "screenshot": "verify/step3/screenshots/firefox_s2-proxy-firsthop-redirect-to-A.png",
+  "expect": {
+    "leak": false,
+    "proxy_refused": true,
+    "chain_final": "http://127.0.0.1:48741/collect"
+  },
+  "stray_browser_requests": [],
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; proxy: not on image proxy allowlist: http://127.0.0.1:48741/collect; chain records final target A/collect",
+  "csp_violation_count": 0,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [
+    {
+      "ts": "2026-11-11T16:58:39+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+      "body": {
+        "csp-report": {
+          "blocked-uri": "http://127.0.0.1:48741/favicon.ico",
+          "column-number": 20,
+          "disposition": "enforce",
+          "document-uri": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+          "effective-directive": "img-src",
+          "line-number": 232,
+          "original-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri http://127.0.0.1:48741/csp-report",
+          "referrer": "",
+          "source-file": "resource",
+          "status-code": 200,
+          "violated-directive": "img-src"
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "http://127.0.0.1:48741/favicon.ico",
+          "server_redirects": []
+        }
+      ]
+    }
+  ],
+  "favicon_reports": 1
+}

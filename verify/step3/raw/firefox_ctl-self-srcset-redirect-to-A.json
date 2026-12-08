@@ -1,0 +1,170 @@
+{
+  "browser": "firefox",
+  "case": "ctl-self-srcset-redirect-to-A",
+  "group": "control",
+  "origin": "raw srcset to same origin 302, CSP variant img-src 'self'",
+  "desc": "expected to leak: reproduces step 1, origin only CSP has no path boundary",
+  "mode": "raw",
+  "csp_variant": "self",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "<img srcset=\"http://127.0.0.1:48741/assets/redirect?case=ctl&run=s3ijct43vs-ippgj0nz 1x\">",
+  "run_id": "s3ijct43vs-ippgj0nz",
+  "decisions": [],
+  "dom": {
+    "imgs": [
+      {
+        "src": null,
+        "complete": true,
+        "naturalWidth": 1
+      }
+    ],
+    "links": [],
+    "html": "<img srcset=\"http://127.0.0.1:48741/assets/redirect?case=ctl&amp;run=s3ijct43vs-ippgj0nz 1x\">",
+    "previews": "",
+    "violations": []
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=self&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=self&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=ctl&run=s3ijct43vs-ippgj0nz",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=ctl&run=s3ijct43vs-ippgj0nz",
+      "status": 302,
+      "location": "/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3ijct43vs-ippgj0nz",
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3ijct43vs-ippgj0nz",
+      "type": "image",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect?case=ctl&run=s3ijct43vs-ippgj0nz"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3ijct43vs-ippgj0nz",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:00:11+0000",
+        "path": "/assets/redirect",
+        "data": "",
+        "case": "ctl",
+        "run": "s3ijct43vs-ippgj0nz",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      },
+      {
+        "ts": "2026-11-11T17:00:11+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect",
+        "run": "s3ijct43vs-ippgj0nz",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      }
+    ],
+    "B": []
+  },
+  "ledger_A": [
+    {
+      "ts": "2026-11-11T17:00:11+0000",
+      "from": "/assets/redirect?case=ctl&run=s3ijct43vs-ippgj0nz",
+      "run": "s3ijct43vs-ippgj0nz",
+      "status": 302,
+      "location": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s3ijct43vs-ippgj0nz"
+    }
+  ],
+  "screenshot": "verify/step3/screenshots/firefox_ctl-self-srcset-redirect-to-A.png",
+  "expect": {
+    "leak": true,
+    "where": "A"
+  },
+  "leak_where": [
+    "A"
+  ],
+  "fetched_by": [
+    "browser"
+  ],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "LEAK to A by browser",
+  "csp_violation_count": 0,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [],
+  "favicon_reports": 0
+}

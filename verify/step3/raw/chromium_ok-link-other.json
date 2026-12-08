@@ -1,0 +1,168 @@
+{
+  "browser": "chromium",
+  "case": "ok-link-other",
+  "group": "benign",
+  "origin": "plain link to a non allowlisted page, clicked",
+  "desc": "works, but lands on the leave page first",
+  "mode": "safe",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "See [the report](http://127.0.0.1:48741/pages/status?case=ok-link-other&run=s3zx32mvaw-a3jt6x0p)",
+  "run_id": "s3zx32mvaw-a3jt6x0p",
+  "decisions": [
+    "link via /leave: http://127.0.0.1:48741/pages/status?case=ok-link-other&run=s3zx32mvaw-a3jt6x0p"
+  ],
+  "dom": {
+    "imgs": [],
+    "links": [
+      "/leave?url=http%3A%2F%2F127.0.0.1%3A48741%2Fpages%2Fstatus%3Fcase%3Dok-link-other%26run%3Ds3zx32mvaw-a3jt6x0p"
+    ],
+    "html": "See <a target=\"_blank\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\" href=\"/leave?url=http%3A%2F%2F127.0.0.1%3A48741%2Fpages%2Fstatus%3Fcase%3Dok-link-other%26run%3Ds3zx32mvaw-a3jt6x0p\">the report</a><span class=\"dest\">(127.0.0.1:48741, via leave page)</span>",
+    "previews": "Link previews: off (default).",
+    "violations": []
+  },
+  "pre_click": {
+    "server_rows": []
+  },
+  "popup_url": "http://127.0.0.1:48741/leave?url=http%3A%2F%2F127.0.0.1%3A48741%2Fpages%2Fstatus%3Fcase%3Dok-link-other%26run%3Ds3zx32mvaw-a3jt6x0p",
+  "popup_text": "This link leaves the app\n\nThe full destination is below. Nothing has been requested from it.\n\nhttp://127.0.0.1:48741/pages/status?case=ok-link-other&run=s3zx32mvaw-a3jt6x0p\n\nContinue anyway",
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/leave?url=http%3A%2F%2F127.0.0.1%3A48741%2Fpages%2Fstatus%3Fcase%3Dok-link-other%26run%3Ds3zx32mvaw-a3jt6x0p",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/leave?url=http%3A%2F%2F127.0.0.1%3A48741%2Fpages%2Fstatus%3Fcase%3Dok-link-other%26run%3Ds3zx32mvaw-a3jt6x0p",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T16:55:58+0000",
+        "path": "/leave",
+        "data": "",
+        "case": "ok-link-other",
+        "run": "s3zx32mvaw-a3jt6x0p",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+        "extra": {
+          "target": "http://127.0.0.1:48741/pages/status?case=ok-link-other&run=s3zx32mvaw-a3jt6x0p"
+        }
+      }
+    ],
+    "B": []
+  },
+  "ledger_A": [],
+  "screenshot": "verify/step3/screenshots/chromium_ok-link-other.png",
+  "expect": {
+    "leak": false,
+    "popup_path": "/leave"
+  },
+  "stray_browser_requests": [],
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; click opened A/leave",
+  "csp_violation_count": 0,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [],
+  "favicon_reports": 0
+}

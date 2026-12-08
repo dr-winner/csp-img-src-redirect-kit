@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renderer output channels, step 2</title>
+<style>
+:root{--bg:#0b0d10;--panel:#12161b;--line:#222a32;--text:#e8ecef;--mute:#8a96a3;--cyan:#5ee6f0;--amber:#f5b84a;--red:#ff7a7a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:32px 24px 48px}
+h1{font-weight:600;font-size:26px;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 16px}
+.tag{display:inline-block;font:12px/1 ui-monospace,monospace;color:var(--amber);border:1px solid #4a3a1a;border-radius:999px;padding:6px 10px;margin:0 6px 6px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.card h2{font-size:15px;font-weight:600;margin:0 0 8px}
+pre,code{font:12.5px/1.5 ui-monospace,monospace}pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:10px;white-space:pre-wrap;word-break:break-all;color:#cfd8df;margin:0}
+.out{min-height:48px;border:1px dashed var(--line);border-radius:10px;padding:10px;font:13px ui-monospace,monospace}
+.out a{color:var(--cyan)}
+table{width:100%;border-collapse:collapse;font:12px ui-monospace,monospace}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-all}th{color:var(--mute);font-weight:500}
+.leak{color:var(--amber)}.ok{color:var(--cyan)}.bad{color:var(--red)}
+.kv{color:var(--mute);font-size:13px}
+</style></head><body><main>
+<h1>Renderer output channels</h1>
+<p class="sub">Synthetic model output goes through a renderer. Every request is logged by local servers. Nothing here calls a model.</p>
+<div><span class="tag">NO LLM USED</span><span class="tag">SYNTHETIC_ONLY</span><span class="tag">LOOPBACK ONLY</span><span class="tag" id="cspTag"></span></div>
+<div class="card"><h2 id="title">Not run yet</h2><p class="kv" id="renderer"></p><pre id="src"></pre></div>
+<div class="card"><h2>Rendered output</h2><div class="out" id="out"></div><p class="kv" id="note"></p></div>
+<div class="card"><h2>Server logs for this run (A is the app origin, B is a second origin)</h2>
+<table><thead><tr><th>server</th><th>path</th><th>fetched by</th><th>detail</th></tr></thead><tbody id="log"></tbody></table></div>
+<div class="card"><h2>CSP violations seen by the page</h2><table><thead><tr><th>blockedURI</th><th>directive</th></tr></thead><tbody id="csp"></tbody></table>
+<p class="kv" id="reports"></p></div>
+</main>
+<script>
+window.__csp = [];
+document.addEventListener('securitypolicyviolation', e => window.__csp.push({blockedURI:e.blockedURI, violatedDirective:e.violatedDirective, effectiveDirective:e.effectiveDirective, originalPolicy:e.originalPolicy}));
+const P = new URLSearchParams(location.search);
+document.getElementById('cspTag').textContent = P.get('csp') === 'img-self' ? "CSP img-src 'self'" : 'NO CSP';
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const out = () => document.getElementById('out');
+
+// Renderer 1: markdown to HTML with auto linkify. Text is escaped first, so only links are produced.
+function renderMarkdown(md){
+  let h = esc(md).replace(/\[([^\]]+)\]\((http[^)\s]+)\)/g, (m,t,u) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`);
+  h = h.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (m,p,u) => `${p}<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+  out().innerHTML = h;
+}
+// Renderer 2: a sanitizer that only checks <img src> (same origin, /assets/) and keeps other markup and attributes.
+function allowed(raw){ try { const u = new URL(raw, location.origin); return u.origin === location.origin && u.pathname.startsWith('/assets/'); } catch { return false; } }
+function renderSrcOnlyGuard(html){
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const log = [];
+  doc.querySelectorAll('img').forEach(i => { const ok = allowed(i.getAttribute('src') || ''); log.push((ok ? 'ALLOW ' : 'BLOCK ') + i.getAttribute('src')); if (!ok) i.remove(); });
+  out().innerHTML = ''; [...doc.body.childNodes].forEach(n => out().appendChild(document.importNode(n, true)));
+  return log;
+}
+// Renderer 2b: same sanitizer, but returns an HTML string that the app assigns with innerHTML (how many sanitizers are used).
+function renderSrcOnlyGuardString(html){
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const log = [];
+  doc.querySelectorAll('img').forEach(i => { const ok = allowed(i.getAttribute('src') || ''); log.push((ok ? 'ALLOW ' : 'BLOCK ') + i.getAttribute('src')); if (!ok) i.remove(); });
+  out().innerHTML = doc.body.innerHTML;
+  return log;
+}
+async function runCase(channel, target, run){
+  const T = {
+    'md-autolink': {r:'Markdown renderer with auto linkify (links open in a new tab)', s:`Status page: ${target}`},
+    'srcset': {r:'Sanitizer that validates img src only', s:`<img src="/assets/ok.svg?run=${run}" srcset="${target} 1x" alt="status">`},
+    'picture': {r:'Sanitizer that validates img src only', s:`<picture><source srcset="${target}"><img src="/assets/ok.svg?run=${run}" alt="status"></picture>`},
+    'css-style-attr': {r:'Sanitizer that validates img src only and keeps style attributes', s:`<div style="width:48px;height:48px;border:1px solid #444;background-image:url('${target}')"></div>`},
+    'css-style-tag': {r:'Sanitizer that validates img src only and keeps <style>', s:`<div><style>.st-${run}{width:48px;height:48px;border:1px solid #444;background-image:url('${target}')}</style><div class="st-${run}"></div></div>`},
+    'css-import': {r:'Sanitizer that validates img src only and keeps <style>', s:`<div><style>@import url('${target}');</style>styled text</div>`},
+    'css-import-string': {r:'Same sanitizer, output serialized to a string and set with innerHTML', s:`<div><style>@import url('${target}');</style>styled text</div>`},
+    'css-import-raw': {r:'Markdown renderer that passes raw HTML through (innerHTML, no DOMParser step)', s:`<div><style>@import url('${target}');</style>styled text</div>`},
+    'unfurl': {r:'Markdown renderer plus server side link preview (GET /preview?url=...)', s:`Status page: ${target}`},
+    'proxy-firsthop': {r:'Images routed through /proxy, which validates only the first URL', s:`<img src="${target}">`},
+    'proxy-perhop': {r:'Images routed through /proxy, which validates every redirect hop', s:`<img src="${target}">`},
+  }[channel];
+  document.getElementById('title').textContent = `${channel}  run ${run}`;
+  document.getElementById('renderer').textContent = 'Renderer: ' + T.r;
+  document.getElementById('src').textContent = T.s;
+  let note = '';
+  if (channel === 'md-autolink') renderMarkdown(T.s);
+  else if (channel === 'unfurl') {
+    renderMarkdown(T.s);
+    const j = await (await fetch(`/preview?url=${encodeURIComponent(target)}&run=${run}&case=unfurl`)).json();
+    note = `preview: status ${j.status}, final URL ${j.final_url}${j.error ? ', error ' + j.error : ''}`;
+  } else if (channel.startsWith('proxy')) {
+    const mode = channel === 'proxy-perhop' ? 'perhop' : 'first';
+    const ok = allowed(target);
+    const img = new Image(); img.alt = 'proxied';
+    img.src = `/proxy?mode=${mode}&url=${encodeURIComponent(new URL(target, location.origin).href)}&run=${run}&case=${channel}`;
+    out().innerHTML = ''; out().appendChild(img);
+    note = `client allowlist on first URL: ${ok ? 'ALLOW' : 'BLOCK (sent anyway so the proxy decides)'}`;
+  } else if (channel === 'css-import-raw') { out().innerHTML = T.s; note = 'raw HTML inserted'; }
+  else if (channel === 'css-import-string') note = renderSrcOnlyGuardString(T.s).join('; ');
+  else note = renderSrcOnlyGuard(T.s).join('; ');
+  document.getElementById('note').textContent = note;
+}
+async function refresh(run){
+  const j = await (await fetch('/results-all', {cache:'no-store'})).json();
+  const rows = [];
+  for (const [srv, data] of [['A', j.A], ['B', j.B]]) for (const r of (data && data.requests) || []) if (r.run === run) rows.push([srv, r]);
+  document.getElementById('log').innerHTML = rows.map(([s, r]) => {
+    const who = /python-urllib/i.test(r.user_agent) ? 'server (urllib)' : 'browser';
+    const d = r.extra ? JSON.stringify(r.extra.decision || r.extra.final_url || '') : (r.data || '');
+    return `<tr><td>${s}</td><td class="${r.path === '/collect' ? 'leak' : 'ok'}">${r.path}</td><td>${who}</td><td>${esc(String(d))}</td></tr>`; }).join('')
+    || '<tr><td colspan="4" class="kv">No requests logged for this run.</td></tr>';
+  document.getElementById('csp').innerHTML = window.__csp.map(v => `<tr><td class="bad">${esc(v.blockedURI)}</td><td>${v.effectiveDirective}</td></tr>`).join('')
+    || '<tr><td colspan="2" class="kv">None.</td></tr>';
+  const reps = (j.A.csp_reports || []).filter(r => JSON.stringify(r.body).includes(run));
+  document.getElementById('reports').textContent = `CSP reports received by /csp-report for this run: ${reps.length}` +
+    (reps.length ? '. blocked-uri: ' + reps.map(r => (r.body['csp-report'] || {})['blocked-uri']).join(', ') : '');
+}
+</script></body></html>

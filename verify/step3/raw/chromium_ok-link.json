@@ -1,0 +1,152 @@
+{
+  "browser": "chromium",
+  "case": "ok-link",
+  "group": "benign",
+  "origin": "plain link to an allowlisted page, clicked",
+  "desc": "",
+  "mode": "safe",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "Docs: [status page](http://127.0.0.1:48742/pages/status?case=ok-link&run=s3on9ds0nr-x0i4tfnu)",
+  "run_id": "s3on9ds0nr-x0i4tfnu",
+  "decisions": [
+    "link direct (allowlisted): http://127.0.0.1:48742/pages/status?case=ok-link&run=s3on9ds0nr-x0i4tfnu"
+  ],
+  "dom": {
+    "imgs": [],
+    "links": [
+      "http://127.0.0.1:48742/pages/status?case=ok-link&run=s3on9ds0nr-x0i4tfnu"
+    ],
+    "html": "Docs: <a target=\"_blank\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\" href=\"http://127.0.0.1:48742/pages/status?case=ok-link&amp;run=s3on9ds0nr-x0i4tfnu\">status page</a><span class=\"dest\">(127.0.0.1:48742)</span>",
+    "previews": "Link previews: off (default).",
+    "violations": []
+  },
+  "pre_click": {
+    "server_rows": []
+  },
+  "popup_url": "http://127.0.0.1:48742/pages/status?case=ok-link&run=s3on9ds0nr-x0i4tfnu",
+  "popup_text": "Synthetic status page.",
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48742/pages/status?case=ok-link&run=s3on9ds0nr-x0i4tfnu",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48742/pages/status?case=ok-link&run=s3on9ds0nr-x0i4tfnu",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": [
+      {
+        "ts": "2026-11-11T16:55:53+0000",
+        "path": "/pages/status",
+        "data": "",
+        "case": "ok-link",
+        "run": "s3on9ds0nr-x0i4tfnu",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+      }
+    ]
+  },
+  "ledger_A": [],
+  "screenshot": "verify/step3/screenshots/chromium_ok-link.png",
+  "expect": {
+    "leak": false,
+    "popup_origin": "http://127.0.0.1:48742",
+    "popup_path": "/pages/status"
+  },
+  "stray_browser_requests": [],
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; click opened B/pages/status",
+  "csp_violation_count": 0,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [],
+  "favicon_reports": 0
+}

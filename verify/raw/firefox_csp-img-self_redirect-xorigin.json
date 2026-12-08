@@ -1,0 +1,136 @@
+{
+  "browser": "firefox",
+  "scenario": "csp-img-self",
+  "case": "redirect-xorigin",
+  "run_id": "mb17wv9g-v4uquiqj",
+  "page_url": "http://127.0.0.1:48741/?csp=img-self",
+  "trigger": "eval:xorigin",
+  "output_text": "run mb17wv9g-v4uquiqj: ALLOW allowed: /assets/redirect-xorigin. Browser follows the 302 on its own; check the log.",
+  "images_in_output": [
+    {
+      "src": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=mb17wv9g-v4uquiqj",
+      "complete": true,
+      "naturalWidth": 0
+    }
+  ],
+  "csp_violations": [
+    {
+      "blockedURI": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=mb17wv9g-v4uquiqj",
+      "violatedDirective": "img-src",
+      "effectiveDirective": "img-src",
+      "originalPolicy": "img-src 'self'"
+    }
+  ],
+  "console": [
+    "error: [JavaScript Error: \"Content-Security-Policy: The page\u2019s settings blocked the loading of a resource (img-src) at http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=mb17wv9g-v4uquiqj because it violates the following directive: \u201cimg-src 'self'\u201d\" {file: \"http://127.0.0.1:48741/?csp=img-self\" line: 0}]"
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/?csp=img-self",
+      "status": 200,
+      "location": null,
+      "csp": "img-src 'self'"
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=mb17wv9g-v4uquiqj",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=mb17wv9g-v4uquiqj",
+      "status": 302,
+      "location": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=mb17wv9g-v4uquiqj",
+      "csp": null
+    },
+    {
+      "event": "requestfailed",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=mb17wv9g-v4uquiqj",
+      "failure": "NS_ERROR_DOM_BAD_URI"
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "server": {
+    "A": {
+      "runs": {
+        "mb17wv9g-v4uquiqj": {
+          "case": "redirect-xorigin",
+          "collect_hits": 0,
+          "asset_hits": 0,
+          "redirect_hits": 1
+        }
+      },
+      "requests": [
+        {
+          "ts": "2026-11-11T17:01:57+0000",
+          "path": "/assets/redirect-xorigin",
+          "data": "",
+          "case": "redirect-xorigin",
+          "run": "mb17wv9g-v4uquiqj",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+        }
+      ]
+    },
+    "B": {
+      "runs": {},
+      "requests": []
+    }
+  },
+  "screenshot": "verify/screenshots/firefox_csp-img-self_redirect-xorigin.png",
+  "expected": "CSP blocks the cross origin redirect target: no /collect row on server B",
+  "verdict": "PASS",
+  "observed": "redirect rows on A: 1; /collect rows on B (other origin): 0; image loaded: False; CSP violations: 1"
+}

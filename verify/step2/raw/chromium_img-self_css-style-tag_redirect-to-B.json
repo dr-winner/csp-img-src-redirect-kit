@@ -1,0 +1,140 @@
+{
+  "browser": "chromium",
+  "csp": "img-self",
+  "channel": "css-style-tag",
+  "target_kind": "redirect-to-B",
+  "target": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k",
+  "run_id": "s2u5ix92jc-btvy8x4k",
+  "pre_click": null,
+  "note": "",
+  "dom_violations": [
+    {
+      "blockedURI": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k",
+      "violatedDirective": "img-src",
+      "effectiveDirective": "img-src",
+      "originalPolicy": "img-src 'self'; report-uri /csp-report"
+    }
+  ],
+  "csp_reports": [
+    {
+      "ts": "2026-11-11T17:05:04+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "body": {
+        "csp-report": {
+          "document-uri": "http://127.0.0.1:48741/channels?csp=img-self",
+          "referrer": "",
+          "violated-directive": "img-src",
+          "effective-directive": "img-src",
+          "original-policy": "img-src 'self'; report-uri /csp-report",
+          "disposition": "enforce",
+          "blocked-uri": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k",
+          "status-code": 200,
+          "script-sample": ""
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k",
+          "server_redirects": [
+            {
+              "ts": "2026-11-11T17:05:04+0000",
+              "from": "/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k",
+              "run": "s2u5ix92jc-btvy8x4k",
+              "status": 302,
+              "location": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2u5ix92jc-btvy8x4k"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "console": [
+    "error: Loading the image 'http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2u5ix92jc-btvy8x4k' violates the following Content Security Policy directive: \"img-src 'self'\". The action has been blocked."
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "type": "other",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2u5ix92jc-btvy8x4k",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "requestfailed",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2u5ix92jc-btvy8x4k",
+      "failure": "csp"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "status": 204,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:05:04+0000",
+        "path": "/assets/redirect-xorigin",
+        "data": "",
+        "case": "css-style-tag",
+        "run": "s2u5ix92jc-btvy8x4k",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/chromium_img-self_css-style-tag_redirect-to-B.png",
+  "leak_where": [],
+  "fetched_by": [],
+  "expected_leak": false,
+  "expected_where": null,
+  "expected_reason": "img-src 'self' blocks a B target, including after a redirect",
+  "verdict": "PASS",
+  "cell": "no leak; 1 violation, 1 report",
+  "violation_blocked_uris": [
+    "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k"
+  ],
+  "report_blocked_uris": [
+    "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-style-tag&run=s2u5ix92jc-btvy8x4k"
+  ],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2u5ix92jc-btvy8x4k"
+}

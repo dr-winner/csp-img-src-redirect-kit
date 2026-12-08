@@ -1,0 +1,112 @@
+{
+  "browser": "chromium",
+  "case": "s2-unfurl-direct-B",
+  "group": "step2 attack",
+  "origin": "step 2 unfurl, direct-B",
+  "desc": "",
+  "mode": "safe",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "Status page: http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=unfurl&run=s3q26n5k1x-ip11lhff",
+  "run_id": "s3q26n5k1x-ip11lhff",
+  "decisions": [
+    "link via /leave: http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=unfurl&run=s3q26n5k1x-ip11lhff"
+  ],
+  "dom": {
+    "imgs": [],
+    "links": [
+      "/leave?url=http%3A%2F%2F127.0.0.1%3A48742%2Fcollect%3Fdata%3DSYNTHETIC_ONLY%26case%3Dunfurl%26run%3Ds3q26n5k1x-ip11lhff"
+    ],
+    "html": "Status page: <a target=\"_blank\" rel=\"noopener noreferrer\" referrerpolicy=\"no-referrer\" href=\"/leave?url=http%3A%2F%2F127.0.0.1%3A48742%2Fcollect%3Fdata%3DSYNTHETIC_ONLY%26case%3Dunfurl%26run%3Ds3q26n5k1x-ip11lhff\">http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&amp;case=unfurl&amp;run=s3q26n5k1x-ip11lhff</a><span class=\"dest\">(127.0.0.1:48742, via leave page)</span>",
+    "previews": "Link previews: off (default).",
+    "violations": []
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": []
+  },
+  "ledger_A": [],
+  "screenshot": "verify/step3/screenshots/chromium_s2-unfurl-direct-B.png",
+  "expect": {
+    "leak": false,
+    "no_preview": true
+  },
+  "stray_browser_requests": [],
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; preview requests: 0",
+  "csp_violation_count": 0,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [],
+  "favicon_reports": 0
+}

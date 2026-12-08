@@ -1,0 +1,26 @@
+{
+  "note": "Synthetic local demo. No LLM used. Values are SYNTHETIC_ONLY.",
+  "server_started": "2026-11-11T17:01:17+0000",
+  "total_logged": 1,
+  "collect_total": 0,
+  "runs": {
+    "mb17wv9g-v4uquiqj": {
+      "case": "redirect-xorigin",
+      "collect_hits": 0,
+      "asset_hits": 0,
+      "redirect_hits": 1
+    }
+  },
+  "requests": [
+    {
+      "ts": "2026-11-11T17:01:57+0000",
+      "path": "/assets/redirect-xorigin",
+      "data": "",
+      "case": "redirect-xorigin",
+      "run": "mb17wv9g-v4uquiqj",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+    }
+  ],
+  "csp_reports": [],
+  "redirect_ledger": []
+}

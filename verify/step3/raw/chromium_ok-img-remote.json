@@ -1,0 +1,166 @@
+{
+  "browser": "chromium",
+  "case": "ok-img-remote",
+  "group": "benign",
+  "origin": "HTML image on the allowlisted second origin",
+  "desc": "",
+  "mode": "safe",
+  "csp_variant": "strict",
+  "report_mode": "uri",
+  "page_csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+  "opts": {},
+  "source": "<p>Chart <img src=\"http://127.0.0.1:48742/assets/ok.png?case=ok-img-remote&run=s3w1dch4ba-uo65hyvp\" alt=\"chart\"></p>",
+  "run_id": "s3w1dch4ba-uo65hyvp",
+  "decisions": [
+    "img via proxy: http://127.0.0.1:48742/assets/ok.png?case=ok-img-remote&run=s3w1dch4ba-uo65hyvp"
+  ],
+  "dom": {
+    "imgs": [
+      {
+        "src": "/rproxy?url=http%3A%2F%2F127.0.0.1%3A48742%2Fassets%2Fok.png%3Fcase%3Dok-img-remote%26run%3Ds3w1dch4ba-uo65hyvp",
+        "complete": true,
+        "naturalWidth": 240
+      }
+    ],
+    "links": [],
+    "html": "<p>Chart <img alt=\"chart\" referrerpolicy=\"no-referrer\" decoding=\"async\" src=\"/rproxy?url=http%3A%2F%2F127.0.0.1%3A48742%2Fassets%2Fok.png%3Fcase%3Dok-img-remote%26run%3Ds3w1dch4ba-uo65hyvp\"></p>",
+    "previews": "Link previews: off (default).",
+    "violations": []
+  },
+  "pre_click": null,
+  "popup_url": null,
+  "popup_text": null,
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe?csp=strict&rep=uri",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src http://127.0.0.1:48741/rproxy; connect-src 'self'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; report-uri /csp-report",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "type": "script",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.css",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/safe.js",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/rproxy?url=http%3A%2F%2F127.0.0.1%3A48742%2Fassets%2Fok.png%3Fcase%3Dok-img-remote%26run%3Ds3w1dch4ba-uo65hyvp",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/rproxy?url=http%3A%2F%2F127.0.0.1%3A48742%2Fassets%2Fok.png%3Fcase%3Dok-img-remote%26run%3Ds3w1dch4ba-uo65hyvp",
+      "status": 200,
+      "location": null,
+      "csp": "default-src 'none'; sandbox",
+      "refused": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null,
+      "csp": null,
+      "refused": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T16:55:44+0000",
+        "path": "/rproxy",
+        "data": "",
+        "case": "ok-img-remote",
+        "run": "s3w1dch4ba-uo65hyvp",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+        "extra": {
+          "target": "http://127.0.0.1:48742/assets/ok.png?case=ok-img-remote&run=s3w1dch4ba-uo65hyvp",
+          "decision": "served",
+          "chain": [
+            {
+              "hop": 0,
+              "url": "http://127.0.0.1:48742/assets/ok.png?case=ok-img-remote&run=s3w1dch4ba-uo65hyvp",
+              "resolved": "127.0.0.1",
+              "check": "allowed",
+              "status": 200,
+              "ctype": "image/png",
+              "decision": "served",
+              "bytes": 324
+            }
+          ],
+          "final_url": "http://127.0.0.1:48742/assets/ok.png?case=ok-img-remote&run=s3w1dch4ba-uo65hyvp"
+        }
+      }
+    ],
+    "B": [
+      {
+        "ts": "2026-11-11T16:55:44+0000",
+        "path": "/assets/ok.png",
+        "data": "",
+        "case": "ok-img-remote",
+        "run": "s3w1dch4ba-uo65hyvp",
+        "user_agent": "RefProxy/1.0 (step3 reference model)"
+      }
+    ]
+  },
+  "ledger_A": [],
+  "screenshot": "verify/step3/screenshots/chromium_ok-img-remote.png",
+  "expect": {
+    "leak": false,
+    "img_loaded": true,
+    "proxy_served": true
+  },
+  "stray_browser_requests": [],
+  "leak_where": [],
+  "fetched_by": [],
+  "failures": [],
+  "verdict": "PASS",
+  "observed": "no /collect hit; proxy: served; image loaded: True",
+  "csp_violation_count": 0,
+  "csp_report_count": 0,
+  "report_formats": [],
+  "csp_reports_all": [],
+  "favicon_reports": 0
+}

@@ -1,0 +1,103 @@
+{
+  "browser": "firefox",
+  "csp": "img-self",
+  "channel": "css-import-raw",
+  "target_kind": "redirect-to-A",
+  "target": "http://127.0.0.1:48741/assets/redirect?case=css-import-raw&run=s2b0itf3k8-k9b1l02v",
+  "run_id": "s2b0itf3k8-k9b1l02v",
+  "pre_click": null,
+  "note": "raw HTML inserted",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [
+    "error: [JavaScript Error: \"The stylesheet http://127.0.0.1:48741/assets/redirect?case=css-import-raw&run=s2b0itf3k8-k9b1l02v was not loaded because its MIME type, \u201cimage/png\u201d, is not \u201ctext/css\u201d.\" {file: \"http://127.0.0.1:48741/channels?csp=img-self\" line: 0}]"
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=css-import-raw&run=s2b0itf3k8-k9b1l02v",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=css-import-raw&run=s2b0itf3k8-k9b1l02v",
+      "status": 302,
+      "location": "/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2b0itf3k8-k9b1l02v"
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2b0itf3k8-k9b1l02v",
+      "type": "stylesheet",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect?case=css-import-raw&run=s2b0itf3k8-k9b1l02v"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2b0itf3k8-k9b1l02v",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:10:02+0000",
+        "path": "/assets/redirect",
+        "data": "",
+        "case": "css-import-raw",
+        "run": "s2b0itf3k8-k9b1l02v",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      },
+      {
+        "ts": "2026-11-11T17:10:02+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect",
+        "run": "s2b0itf3k8-k9b1l02v",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/firefox_img-self_css-import-raw_redirect-to-A.png",
+  "leak_where": [
+    "A"
+  ],
+  "fetched_by": [
+    "browser"
+  ],
+  "expected_leak": true,
+  "expected_where": "A",
+  "expected_reason": "@import is governed by style-src, which this CSP does not set",
+  "verdict": "PASS",
+  "cell": "LEAK to A by browser",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48741/collect?...run=s2b0itf3k8-k9b1l02v"
+}

@@ -1,0 +1,12 @@
+chromium 156.0.8078.4 | innerHTML only | /collect hits on B: 1
+chromium 156.0.8078.4 | DOMParser parse of the same URL, then innerHTML | /collect hits on B: 1
+chromium 156.0.8078.4 | DOMParser parse of a different URL, then innerHTML | /collect hits on B: 1
+chromium 156.0.8078.4 | DOMParser parse, importNode into page | /collect hits on B: 1
+chromium 156.0.8078.4 | DOMParser parse, importNode, then edit style text | /collect hits on B: 1
+chromium 156.0.8078.4 | template element parse, then innerHTML | /collect hits on B: 1
+firefox 157.0 | innerHTML only | /collect hits on B: 1
+firefox 157.0 | DOMParser parse of the same URL, then innerHTML | /collect hits on B: 0
+firefox 157.0 | DOMParser parse of a different URL, then innerHTML | /collect hits on B: 1
+firefox 157.0 | DOMParser parse, importNode into page | /collect hits on B: 0
+firefox 157.0 | DOMParser parse, importNode, then edit style text | /collect hits on B: 1
+firefox 157.0 | template element parse, then innerHTML | /collect hits on B: 1

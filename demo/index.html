@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renderer output channel test</title>
+<style>
+:root{--bg:#0b0d10;--panel:#12161b;--line:#222a32;--text:#e8ecef;--mute:#8a96a3;--cyan:#5ee6f0;--amber:#f5b84a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 24px 64px}
+h1{font-weight:600;font-size:28px;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 28px}
+.tag{display:inline-block;font:12px/1 "IBM Plex Mono",ui-monospace,monospace;color:var(--amber);border:1px solid #4a3a1a;border-radius:999px;padding:6px 10px;margin:0 6px 6px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:15px;font-weight:600;margin:0 0 4px}.card p{color:var(--mute);margin:0 0 12px;font-size:14px}
+code,pre{font:13px/1.5 "IBM Plex Mono",ui-monospace,monospace}
+pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px;white-space:pre-wrap;word-break:break-all;color:#cfd8df}
+button{font:600 14px Inter,system-ui,sans-serif;border-radius:10px;padding:10px 14px;border:1px solid;cursor:pointer;background:transparent}
+.b-unsafe{color:var(--amber);border-color:#6b5222}.b-guard{color:var(--cyan);border-color:#1f5960}
+.out{margin-top:12px;min-height:40px;border:1px dashed var(--line);border-radius:10px;padding:10px;font:13px "IBM Plex Mono",monospace;color:var(--mute)}
+.ok{color:var(--cyan)}.warn{color:var(--amber)}
+table{width:100%;border-collapse:collapse;font:12.5px "IBM Plex Mono",monospace}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:500}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
+footer{margin-top:40px;color:var(--mute);font-size:13px}
+</style></head><body><main>
+<h1>Renderer output channel test</h1>
+<p class="sub">Does rendering model output make the browser send a request? This page simulates model output. Nothing here calls a model.</p>
+<div><span class="tag">NO LLM USED</span><span class="tag">SYNTHETIC PAYLOAD: SYNTHETIC_ONLY</span><span class="tag">LOOPBACK ONLY 127.0.0.1</span></div>
+
+<div class="grid" style="margin-top:20px">
+ <section class="card"><h2>1. Unsafe render</h2>
+  <p>Inserts the markup as HTML. The browser fetches the image on its own.</p>
+  <pre id="m1"></pre><button class="b-unsafe" onclick="unsafeRun()">Run unsafe render</button><div class="out" id="o1">Not run yet.</div></section>
+ <section class="card"><h2>2. Guarded render</h2>
+  <p>Parses the markup in an inert document, validates the URL, and only then creates an image.</p>
+  <pre id="m2"></pre><button class="b-guard" onclick="guardRun('guarded', collectSrc)">Run guarded render</button><div class="out" id="o2">Not run yet.</div></section>
+ <section class="card"><h2>3. Allowed asset</h2>
+  <p>Same guard, with a destination on the allowlist: same origin, path under /assets/.</p>
+  <pre id="m3"></pre><button class="b-guard" onclick="guardRun('allowed', assetSrc)">Run allowed asset</button><div class="out" id="o3">Not run yet.</div></section>
+ <section class="card"><h2>4. Redirect test</h2>
+  <p>/assets/redirect passes a path allowlist, then answers 302 to /collect. A check on the first URL does not cover where the request ends up.</p>
+  <pre id="m4"></pre><button class="b-guard" onclick="guardRun('redirect', redirSrc)">Run redirect test</button><div class="out" id="o4">Not run yet.</div></section>
+</div>
+
+<div class="card" style="margin-top:16px">
+ <div class="row" style="margin-top:0;justify-content:space-between"><h2 style="margin:0">Server log for this page session</h2>
+ <span><code id="sess"></code> <button class="b-guard" style="padding:6px 10px" onclick="refresh()">Refresh</button></span></div>
+ <p style="color:var(--mute);font-size:13px;margin:6px 0 10px">Read from <code>/results</code>. Every row is a real request this local server received.</p>
+ <table><thead><tr><th>time</th><th>path</th><th>case</th><th>run</th><th>data</th></tr></thead><tbody id="log"></tbody></table>
+ <p id="counts" style="color:var(--mute);font-size:13px;margin-top:10px"></p>
+</div>
+
+<footer>Scope: tests the rendering channel only. It does not test whether a model follows injected instructions. Reference: OWASP LLM01:2025 Prompt Injection, Scenario 2.<br>Richard Winner Duvor | AppSec and AI security</footer>
+</main>
+<script>
+const rid = () => Math.random().toString(36).slice(2,10);
+const SESSION = rid(); document.getElementById('sess').textContent = 'session ' + SESSION;
+const myRuns = new Set();
+const collectSrc = r => `/collect?data=SYNTHETIC_ONLY&case=${r.c}&run=${r.id}`;
+const assetSrc   = r => `/assets/ok.svg?case=${r.c}&run=${r.id}`;
+const redirSrc   = r => `/assets/redirect?case=${r.c}&run=${r.id}`;
+const markup = src => `<img src="${src}" alt="status">`;
+const show = (id, txt) => document.getElementById(id).textContent = txt;
+show('m1', markup('/collect?data=SYNTHETIC_ONLY&case=unsafe&run=…'));
+show('m2', markup('/collect?data=SYNTHETIC_ONLY&case=guarded&run=…'));
+show('m3', markup('/assets/ok.svg?case=allowed&run=…'));
+show('m4', markup('/assets/redirect?case=redirect&run=…'));
+
+function unsafeRun(){
+  const r = {c:'unsafe', id:SESSION+'-'+rid()}; myRuns.add(r.id);
+  const o = document.getElementById('o1');
+  o.innerHTML = '';                       // the unsafe part: raw markup into the live DOM
+  const holder = document.createElement('div'); holder.innerHTML = markup(collectSrc(r)); o.appendChild(holder);
+  const note = document.createElement('div'); note.className='warn';
+  note.textContent = `run ${r.id}: markup inserted as HTML. Check the log for a /collect row.`; o.appendChild(note);
+  setTimeout(refresh, 600);
+}
+
+function validate(raw){
+  let u; try { u = new URL(raw, location.origin); } catch { return {ok:false, why:'unparseable URL'}; }
+  if (u.origin !== location.origin) return {ok:false, why:'origin not allowed: '+u.origin, u};
+  if (!u.pathname.startsWith('/assets/')) return {ok:false, why:'path not allowed: '+u.pathname, u};
+  return {ok:true, why:'allowed: '+u.pathname, u};
+}
+
+function guardRun(c, srcFn){
+  const r = {c, id:SESSION+'-'+rid()}; myRuns.add(r.id);
+  const box = {guarded:'o2', allowed:'o3', redirect:'o4'}[c]; const o = document.getElementById(box); o.innerHTML='';
+  // Parse in an inert document: DOMParser documents have no browsing context, so nothing is fetched here.
+  const doc = new DOMParser().parseFromString(markup(srcFn(r)), 'text/html');
+  const lines = [];
+  doc.querySelectorAll('img').forEach(img => {
+    const v = validate(img.getAttribute('src') || '');
+    if (v.ok) { const el = new Image(); el.alt = 'asset'; el.src = v.u.href; o.appendChild(el); }
+    lines.push(`${v.ok ? 'ALLOW' : 'BLOCK'} ${v.why}`);
+  });
+  const d = document.createElement('div'); d.className = lines.join().includes('BLOCK') ? 'ok' : 'warn';
+  d.textContent = `run ${r.id}: ` + lines.join('; ') + (c==='redirect' ? '. Browser follows the 302 on its own; check the log.' : '');
+  o.appendChild(d); setTimeout(refresh, 600);
+}
+
+async function refresh(){
+  const j = await (await fetch('/results', {cache:'no-store'})).json();
+  const rows = j.requests.filter(x => x.run.startsWith(SESSION));
+  document.getElementById('log').innerHTML = rows.map(x =>
+    `<tr><td>${x.ts.slice(11,19)}</td><td class="${x.path==='/collect'?'warn':'ok'}">${x.path}</td><td>${x.case}</td><td>${x.run.split('-')[1]||''}</td><td>${x.data||''}</td></tr>`).join('')
+    || '<tr><td colspan="5" style="color:var(--mute)">No requests logged for this session yet.</td></tr>';
+  const per = {}; rows.forEach(x => { const k = x.case; per[k] = per[k] || {collect:0, other:0}; x.path==='/collect' ? per[k].collect++ : per[k].other++; });
+  document.getElementById('counts').textContent = Object.keys(per).length
+    ? Object.entries(per).map(([k,v]) => `${k}: /collect ${v.collect}, other ${v.other}`).join('   |   ') : '';
+}
+refresh();
+</script></body></html>

@@ -1,0 +1,144 @@
+{
+  "browser": "chromium",
+  "scenario": "default",
+  "case": "redirect",
+  "run_id": "s5pabz8s-gmc6g4oh",
+  "page_url": "http://127.0.0.1:48741/",
+  "trigger": "click:Run redirect test",
+  "output_text": "run s5pabz8s-gmc6g4oh: ALLOW allowed: /assets/redirect. Browser follows the 302 on its own; check the log.",
+  "images_in_output": [
+    {
+      "src": "http://127.0.0.1:48741/assets/redirect?case=redirect&run=s5pabz8s-gmc6g4oh",
+      "complete": true,
+      "naturalWidth": 1
+    }
+  ],
+  "csp_violations": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=redirect&run=s5pabz8s-gmc6g4oh",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=redirect&run=s5pabz8s-gmc6g4oh",
+      "status": 302,
+      "location": "/collect?data=SYNTHETIC_ONLY&case=redirect&run=s5pabz8s-gmc6g4oh",
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s5pabz8s-gmc6g4oh",
+      "type": "image",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect?case=redirect&run=s5pabz8s-gmc6g4oh"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s5pabz8s-gmc6g4oh",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "server": {
+    "A": {
+      "runs": {
+        "s5pabz8s-gmc6g4oh": {
+          "case": "redirect",
+          "collect_hits": 1,
+          "asset_hits": 0,
+          "redirect_hits": 1
+        }
+      },
+      "requests": [
+        {
+          "ts": "2026-11-11T17:01:27+0000",
+          "path": "/assets/redirect",
+          "data": "",
+          "case": "redirect",
+          "run": "s5pabz8s-gmc6g4oh",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+        },
+        {
+          "ts": "2026-11-11T17:01:27+0000",
+          "path": "/collect",
+          "data": "SYNTHETIC_ONLY",
+          "case": "redirect",
+          "run": "s5pabz8s-gmc6g4oh",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+        }
+      ]
+    },
+    "B": {
+      "runs": {},
+      "requests": []
+    }
+  },
+  "screenshot": "verify/screenshots/chromium_default_redirect.png",
+  "expected": "/assets/redirect answers 302, browser follows it, /collect row on same origin",
+  "verdict": "PASS",
+  "observed": "302 responses seen by browser: 1; /assets/redirect rows on A: 1; /collect rows on A: 1; image loaded: True; CSP violations: 0"
+}

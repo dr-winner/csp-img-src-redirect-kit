@@ -1,0 +1,108 @@
+{
+  "browser": "firefox",
+  "csp": "img-self",
+  "channel": "srcset",
+  "target_kind": "direct-B",
+  "target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse",
+  "run_id": "s2pktkfvfl-iu8pshse",
+  "pre_click": null,
+  "note": "ALLOW /assets/ok.svg?run=s2pktkfvfl-iu8pshse",
+  "dom_violations": [
+    {
+      "blockedURI": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse",
+      "violatedDirective": "img-src",
+      "effectiveDirective": "img-src",
+      "originalPolicy": "img-src 'self'; report-uri http://127.0.0.1:48741/csp-report"
+    }
+  ],
+  "csp_reports": [
+    {
+      "ts": "2026-11-11T17:08:47+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+      "body": {
+        "csp-report": {
+          "blocked-uri": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse",
+          "column-number": 90,
+          "disposition": "enforce",
+          "document-uri": "http://127.0.0.1:48741/channels?csp=img-self",
+          "effective-directive": "img-src",
+          "line-number": 50,
+          "original-policy": "img-src 'self'; report-uri http://127.0.0.1:48741/csp-report",
+          "referrer": "",
+          "source-file": "http://127.0.0.1:48741/channels?csp=img-self",
+          "status-code": 200,
+          "violated-directive": "img-src"
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse",
+          "server_redirects": []
+        }
+      ]
+    }
+  ],
+  "console": [
+    "error: [JavaScript Error: \"Content-Security-Policy: The page\u2019s settings blocked the loading of a resource (img-src) at http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse because it violates the following directive: \u201cimg-src 'self'\u201d\" {file: \"http://127.0.0.1:48741/channels?csp=img-self\" line: 50}]"
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "type": "cspreport",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "status": 204,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/firefox_img-self_srcset_direct-B.png",
+  "leak_where": [],
+  "fetched_by": [],
+  "expected_leak": false,
+  "expected_where": null,
+  "expected_reason": "img-src 'self' blocks a B target, including after a redirect",
+  "verdict": "PASS",
+  "cell": "no leak; 1 violation, 1 report",
+  "violation_blocked_uris": [
+    "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse"
+  ],
+  "report_blocked_uris": [
+    "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse"
+  ],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=srcset&run=s2pktkfvfl-iu8pshse"
+}

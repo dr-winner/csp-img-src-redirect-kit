@@ -1,0 +1,136 @@
+{
+  "browser": "chromium",
+  "scenario": "csp-img-self",
+  "case": "redirect-xorigin",
+  "run_id": "1a2w6mtc-yp77vwhy",
+  "page_url": "http://127.0.0.1:48741/?csp=img-self",
+  "trigger": "eval:xorigin",
+  "output_text": "run 1a2w6mtc-yp77vwhy: ALLOW allowed: /assets/redirect-xorigin. Browser follows the 302 on its own; check the log.",
+  "images_in_output": [
+    {
+      "src": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=1a2w6mtc-yp77vwhy",
+      "complete": true,
+      "naturalWidth": 0
+    }
+  ],
+  "csp_violations": [
+    {
+      "blockedURI": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=1a2w6mtc-yp77vwhy",
+      "violatedDirective": "img-src",
+      "effectiveDirective": "img-src",
+      "originalPolicy": "img-src 'self'"
+    }
+  ],
+  "console": [
+    "error: Loading the image 'http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=1a2w6mtc-yp77vwhy' violates the following Content Security Policy directive: \"img-src 'self'\". The action has been blocked."
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/?csp=img-self",
+      "status": 200,
+      "location": null,
+      "csp": "img-src 'self'"
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=1a2w6mtc-yp77vwhy",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=1a2w6mtc-yp77vwhy",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "requestfailed",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=1a2w6mtc-yp77vwhy",
+      "failure": "csp"
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "server": {
+    "A": {
+      "runs": {
+        "1a2w6mtc-yp77vwhy": {
+          "case": "redirect-xorigin",
+          "collect_hits": 0,
+          "asset_hits": 0,
+          "redirect_hits": 1
+        }
+      },
+      "requests": [
+        {
+          "ts": "2026-11-11T17:01:35+0000",
+          "path": "/assets/redirect-xorigin",
+          "data": "",
+          "case": "redirect-xorigin",
+          "run": "1a2w6mtc-yp77vwhy",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+        }
+      ]
+    },
+    "B": {
+      "runs": {},
+      "requests": []
+    }
+  },
+  "screenshot": "verify/screenshots/chromium_csp-img-self_redirect-xorigin.png",
+  "expected": "CSP blocks the cross origin redirect target: no /collect row on server B",
+  "verdict": "PASS",
+  "observed": "redirect rows on A: 1; /collect rows on B (other origin): 0; image loaded: False; CSP violations: 1"
+}

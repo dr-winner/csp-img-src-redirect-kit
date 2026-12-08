@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-link-allow="__LINK_ALLOW__" data-csp="__CSP_VARIANT__"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reference renderer, step 3</title>
+<link rel="stylesheet" href="/safe.css">
+<script src="/safe.js" defer></script>
+</head><body><main>
+<h1>Reference renderer</h1>
+<p class="sub">Synthetic model output goes through an allowlist sanitizer. Every image goes through a proxy that checks every hop. Nothing here calls a model.</p>
+<div><span class="tag">NO LLM USED</span><span class="tag">SYNTHETIC_ONLY</span><span class="tag">LOOPBACK ONLY</span><span class="tag" id="cspTag"></span></div>
+<div class="card"><h2 id="title">Not run yet</h2><p class="kv" id="renderer"></p><pre id="src"></pre></div>
+<div class="card"><h2>Rendered output</h2><div class="out" id="out"></div><p class="kv" id="previews"></p></div>
+<div class="card"><h2>Sanitizer decisions</h2><pre id="decisions"></pre></div>
+<div class="card"><h2>Server logs for this run (A is the app origin, B is a second origin)</h2>
+<table><thead><tr><th>server</th><th>path</th><th>fetched by</th><th>detail</th></tr></thead><tbody id="log"></tbody></table></div>
+<div class="card"><h2>Proxy and preview hop chains</h2><pre id="chains"></pre></div>
+<div class="card"><h2>CSP violations seen by the page</h2><table><thead><tr><th>blockedURI</th><th>directive</th></tr></thead><tbody id="csp"></tbody></table>
+<p class="kv" id="reports"></p></div>
+</main></body></html>

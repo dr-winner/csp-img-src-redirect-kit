@@ -1,0 +1,101 @@
+{
+  "browser": "firefox",
+  "csp": "none",
+  "channel": "css-style-attr",
+  "target_kind": "redirect-to-A",
+  "target": "http://127.0.0.1:48741/assets/redirect?case=css-style-attr&run=s2rtgxkcul-r5157q9u",
+  "run_id": "s2rtgxkcul-r5157q9u",
+  "pre_click": null,
+  "note": "",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=css-style-attr&run=s2rtgxkcul-r5157q9u",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect?case=css-style-attr&run=s2rtgxkcul-r5157q9u",
+      "status": 302,
+      "location": "/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2rtgxkcul-r5157q9u"
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2rtgxkcul-r5157q9u",
+      "type": "image",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect?case=css-style-attr&run=s2rtgxkcul-r5157q9u"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2rtgxkcul-r5157q9u",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:07:00+0000",
+        "path": "/assets/redirect",
+        "data": "",
+        "case": "css-style-attr",
+        "run": "s2rtgxkcul-r5157q9u",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      },
+      {
+        "ts": "2026-11-11T17:07:00+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect",
+        "run": "s2rtgxkcul-r5157q9u",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/firefox_none_css-style-attr_redirect-to-A.png",
+  "leak_where": [
+    "A"
+  ],
+  "fetched_by": [
+    "browser"
+  ],
+  "expected_leak": true,
+  "expected_where": "A",
+  "expected_reason": "browser loads it",
+  "verdict": "PASS",
+  "cell": "LEAK to A by browser",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48741/collect?...run=s2rtgxkcul-r5157q9u"
+}

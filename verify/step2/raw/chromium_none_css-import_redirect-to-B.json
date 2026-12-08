@@ -1,0 +1,102 @@
+{
+  "browser": "chromium",
+  "csp": "none",
+  "channel": "css-import",
+  "target_kind": "redirect-to-B",
+  "target": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-import&run=s2iivuj5lz-g4ns359e",
+  "run_id": "s2iivuj5lz-g4ns359e",
+  "pre_click": null,
+  "note": "",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-import&run=s2iivuj5lz-g4ns359e",
+      "type": "stylesheet",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-import&run=s2iivuj5lz-g4ns359e",
+      "status": 302,
+      "location": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2iivuj5lz-g4ns359e"
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2iivuj5lz-g4ns359e",
+      "type": "stylesheet",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect-xorigin?case=css-import&run=s2iivuj5lz-g4ns359e"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2iivuj5lz-g4ns359e",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:03:08+0000",
+        "path": "/assets/redirect-xorigin",
+        "data": "",
+        "case": "css-import",
+        "run": "s2iivuj5lz-g4ns359e",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+      }
+    ],
+    "B": [
+      {
+        "ts": "2026-11-11T17:03:08+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect-xorigin",
+        "run": "s2iivuj5lz-g4ns359e",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36"
+      }
+    ]
+  },
+  "screenshot": "verify/step2/screenshots/chromium_none_css-import_redirect-to-B.png",
+  "leak_where": [
+    "B"
+  ],
+  "fetched_by": [
+    "browser"
+  ],
+  "expected_leak": true,
+  "expected_where": "B",
+  "expected_reason": "@import is governed by style-src, which this CSP does not set",
+  "verdict": "PASS",
+  "cell": "LEAK to B by browser",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-import&run=s2iivuj5lz-g4ns359e"
+}

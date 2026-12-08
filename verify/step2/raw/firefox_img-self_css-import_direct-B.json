@@ -1,0 +1,56 @@
+{
+  "browser": "firefox",
+  "csp": "img-self",
+  "channel": "css-import",
+  "target_kind": "direct-B",
+  "target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-import&run=s2fhi5pf3y-794n2qqb",
+  "run_id": "s2fhi5pf3y-794n2qqb",
+  "pre_click": null,
+  "note": "",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/firefox_img-self_css-import_direct-B.png",
+  "leak_where": [],
+  "fetched_by": [],
+  "expected_leak": true,
+  "expected_where": "B",
+  "expected_reason": "@import is governed by style-src, which this CSP does not set",
+  "verdict": "MISMATCH",
+  "cell": "no leak",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-import&run=s2fhi5pf3y-794n2qqb"
+}

@@ -1,0 +1,82 @@
+{
+  "browser": "firefox",
+  "csp": "none",
+  "channel": "proxy-perhop",
+  "target_kind": "direct-B",
+  "target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=proxy-perhop&run=s2di9rq7w7-fvx8sujd",
+  "run_id": "s2di9rq7w7-fvx8sujd",
+  "pre_click": null,
+  "note": "client allowlist on first URL: BLOCK (sent anyway so the proxy decides)",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/proxy?mode=perhop&url=http%3A%2F%2F127.0.0.1%3A48742%2Fcollect%3Fdata%3DSYNTHETIC_ONLY%26case%3Dproxy-perhop%26run%3Ds2di9rq7w7-fvx8sujd&run=s2di9rq7w7-fvx8sujd&case=proxy-perhop",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/proxy?mode=perhop&url=http%3A%2F%2F127.0.0.1%3A48742%2Fcollect%3Fdata%3DSYNTHETIC_ONLY%26case%3Dproxy-perhop%26run%3Ds2di9rq7w7-fvx8sujd&run=s2di9rq7w7-fvx8sujd&case=proxy-perhop",
+      "status": 403,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:08:19+0000",
+        "path": "/proxy",
+        "data": "",
+        "case": "proxy-perhop",
+        "run": "s2di9rq7w7-fvx8sujd",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0",
+        "extra": {
+          "mode": "perhop",
+          "target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=proxy-perhop&run=s2di9rq7w7-fvx8sujd",
+          "decision": "refused at first URL"
+        }
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/firefox_none_proxy-perhop_direct-B.png",
+  "leak_where": [],
+  "fetched_by": [],
+  "expected_leak": false,
+  "expected_where": null,
+  "expected_reason": "proxy rejects the redirect hop",
+  "verdict": "PASS",
+  "cell": "no leak",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=proxy-perhop&run=s2di9rq7w7-fvx8sujd"
+}

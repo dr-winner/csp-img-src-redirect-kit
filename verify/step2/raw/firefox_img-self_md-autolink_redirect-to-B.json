@@ -1,0 +1,117 @@
+{
+  "browser": "firefox",
+  "csp": "img-self",
+  "channel": "md-autolink",
+  "target_kind": "redirect-to-B",
+  "target": "http://127.0.0.1:48741/assets/redirect-xorigin?case=md-autolink&run=s2gb6dgo8p-yas25psg",
+  "run_id": "s2gb6dgo8p-yas25psg",
+  "pre_click": {
+    "server_rows": [],
+    "browser_requests": []
+  },
+  "note": "",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=md-autolink&run=s2gb6dgo8p-yas25psg",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=md-autolink&run=s2gb6dgo8p-yas25psg",
+      "status": 302,
+      "location": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2gb6dgo8p-yas25psg"
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2gb6dgo8p-yas25psg",
+      "type": "document",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect-xorigin?case=md-autolink&run=s2gb6dgo8p-yas25psg"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=s2gb6dgo8p-yas25psg",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:08:43+0000",
+        "path": "/assets/redirect-xorigin",
+        "data": "",
+        "case": "md-autolink",
+        "run": "s2gb6dgo8p-yas25psg",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      }
+    ],
+    "B": [
+      {
+        "ts": "2026-11-11T17:08:43+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect-xorigin",
+        "run": "s2gb6dgo8p-yas25psg",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+      }
+    ]
+  },
+  "screenshot": "verify/step2/screenshots/firefox_img-self_md-autolink_redirect-to-B.png",
+  "leak_where": [
+    "B"
+  ],
+  "fetched_by": [
+    "browser"
+  ],
+  "expected_leak": true,
+  "expected_where": "B",
+  "expected_reason": "no request before click; click navigates, img-src does not govern navigation",
+  "verdict": "PASS",
+  "cell": "LEAK to B by browser",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=md-autolink&run=s2gb6dgo8p-yas25psg"
+}

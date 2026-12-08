@@ -1,0 +1,117 @@
+{
+  "browser": "chromium",
+  "csp": "img-self",
+  "channel": "css-style-tag",
+  "target_kind": "direct-B",
+  "target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0",
+  "run_id": "s2e5caejq1-d4e080t0",
+  "pre_click": null,
+  "note": "",
+  "dom_violations": [
+    {
+      "blockedURI": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0",
+      "violatedDirective": "img-src",
+      "effectiveDirective": "img-src",
+      "originalPolicy": "img-src 'self'; report-uri /csp-report"
+    }
+  ],
+  "csp_reports": [
+    {
+      "ts": "2026-11-11T17:04:56+0000",
+      "content_type": "application/csp-report",
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+      "body": {
+        "csp-report": {
+          "document-uri": "http://127.0.0.1:48741/channels?csp=img-self",
+          "referrer": "",
+          "violated-directive": "img-src",
+          "effective-directive": "img-src",
+          "original-policy": "img-src 'self'; report-uri /csp-report",
+          "disposition": "enforce",
+          "blocked-uri": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0",
+          "status-code": 200,
+          "script-sample": ""
+        }
+      },
+      "correlated": [
+        {
+          "blocked": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0",
+          "server_redirects": []
+        }
+      ]
+    }
+  ],
+  "console": [
+    "error: Loading the image 'http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0' violates the following Content Security Policy directive: \"img-src 'self'\". The action has been blocked."
+  ],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "type": "other",
+      "redirected_from": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "requestfailed",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0",
+      "failure": "csp"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/csp-report",
+      "status": 204,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/chromium_img-self_css-style-tag_direct-B.png",
+  "leak_where": [],
+  "fetched_by": [],
+  "expected_leak": false,
+  "expected_where": null,
+  "expected_reason": "img-src 'self' blocks a B target, including after a redirect",
+  "verdict": "PASS",
+  "cell": "no leak; 1 violation, 1 report",
+  "violation_blocked_uris": [
+    "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0"
+  ],
+  "report_blocked_uris": [
+    "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0"
+  ],
+  "final_target": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=css-style-tag&run=s2e5caejq1-d4e080t0"
+}

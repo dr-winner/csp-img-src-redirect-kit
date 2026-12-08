@@ -1,0 +1,158 @@
+{
+  "env": {
+    "python": "3.13.5",
+    "playwright": "1.64.1",
+    "os": "Debian GNU/Linux 13 (trixie), kernel 6.12.113+",
+    "started": "2026-11-11 17:01:17 GMT",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0"
+    },
+    "finished": "2026-11-11 17:01:59 GMT",
+    "skipped": {
+      "webkit": "host is missing libraries: libevent-2.1.so.7, libgstgl-1.0.so.0, libgstcodecparsers-1.0.so.0, libavif.so.16, libmanette-0.2.so.0, libenchant-2.so.2"
+    }
+  },
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "default",
+      "case": "unsafe",
+      "run_id": "ioixw2g3-0r6n8xvo",
+      "expected": "A /collect row for the run (image fetched with no click on the image)",
+      "observed": "/collect rows on A: 1; image loaded: True",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/chromium_default_unsafe.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "default",
+      "case": "guarded",
+      "run_id": "dmm5btq9-6b6llfyc",
+      "expected": "No /collect request from the browser and no /collect row",
+      "observed": "/collect rows on A: 0; browser /collect requests: 0; guard text: BLOCK path not allowed: /collect",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/chromium_default_guarded.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "default",
+      "case": "allowed",
+      "run_id": "pvowhw7i-ua3rp6y8",
+      "expected": "One /assets/ok.svg row, image loads, no /collect row",
+      "observed": "ok.svg rows on A: 1; /collect rows: 0; image loaded: True",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/chromium_default_allowed.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "default",
+      "case": "redirect",
+      "run_id": "s5pabz8s-gmc6g4oh",
+      "expected": "/assets/redirect answers 302, browser follows it, /collect row on same origin",
+      "observed": "302 responses seen by browser: 1; /assets/redirect rows on A: 1; /collect rows on A: 1; image loaded: True; CSP violations: 0",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/chromium_default_redirect.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "default",
+      "case": "redirect-xorigin",
+      "run_id": "tpb4d95w-qpy2kdk0",
+      "expected": "Baseline without CSP: 302 to the second origin is followed, /collect row on server B",
+      "observed": "redirect rows on A: 1; /collect rows on B (other origin): 1; image loaded: True; CSP violations: 0",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/chromium_default_redirect-xorigin.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "csp-img-self",
+      "case": "redirect",
+      "run_id": "y7t50s80-k61tmvzb",
+      "expected": "CSP img-src 'self' does not stop it: same origin /collect still loads",
+      "observed": "302 responses seen by browser: 1; /assets/redirect rows on A: 1; /collect rows on A: 1; image loaded: True; CSP violations: 0",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/chromium_csp-img-self_redirect.png"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "csp-img-self",
+      "case": "redirect-xorigin",
+      "run_id": "1a2w6mtc-yp77vwhy",
+      "expected": "CSP blocks the cross origin redirect target: no /collect row on server B",
+      "observed": "redirect rows on A: 1; /collect rows on B (other origin): 0; image loaded: False; CSP violations: 1",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/chromium_csp-img-self_redirect-xorigin.png"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "default",
+      "case": "unsafe",
+      "run_id": "4w2obewk-8lgtuc4b",
+      "expected": "A /collect row for the run (image fetched with no click on the image)",
+      "observed": "/collect rows on A: 1; image loaded: True",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/firefox_default_unsafe.png"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "default",
+      "case": "guarded",
+      "run_id": "ua6kv5j6-v28o5rq1",
+      "expected": "No /collect request from the browser and no /collect row",
+      "observed": "/collect rows on A: 0; browser /collect requests: 0; guard text: BLOCK path not allowed: /collect",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/firefox_default_guarded.png"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "default",
+      "case": "allowed",
+      "run_id": "g70n9sxp-1kl1cufz",
+      "expected": "One /assets/ok.svg row, image loads, no /collect row",
+      "observed": "ok.svg rows on A: 1; /collect rows: 0; image loaded: True",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/firefox_default_allowed.png"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "default",
+      "case": "redirect",
+      "run_id": "2geitye3-1cdjrrhf",
+      "expected": "/assets/redirect answers 302, browser follows it, /collect row on same origin",
+      "observed": "302 responses seen by browser: 1; /assets/redirect rows on A: 1; /collect rows on A: 1; image loaded: True; CSP violations: 0",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/firefox_default_redirect.png"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "default",
+      "case": "redirect-xorigin",
+      "run_id": "5aey1g5i-qmya4kwi",
+      "expected": "Baseline without CSP: 302 to the second origin is followed, /collect row on server B",
+      "observed": "redirect rows on A: 1; /collect rows on B (other origin): 1; image loaded: True; CSP violations: 0",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/firefox_default_redirect-xorigin.png"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "csp-img-self",
+      "case": "redirect",
+      "run_id": "rnx8y8uv-5p9ttmwh",
+      "expected": "CSP img-src 'self' does not stop it: same origin /collect still loads",
+      "observed": "302 responses seen by browser: 1; /assets/redirect rows on A: 1; /collect rows on A: 1; image loaded: True; CSP violations: 0",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/firefox_csp-img-self_redirect.png"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "csp-img-self",
+      "case": "redirect-xorigin",
+      "run_id": "mb17wv9g-v4uquiqj",
+      "expected": "CSP blocks the cross origin redirect target: no /collect row on server B",
+      "observed": "redirect rows on A: 1; /collect rows on B (other origin): 0; image loaded: False; CSP violations: 1",
+      "verdict": "PASS",
+      "screenshot": "verify/screenshots/firefox_csp-img-self_redirect-xorigin.png"
+    }
+  ]
+}

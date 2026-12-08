@@ -1,0 +1,152 @@
+{
+  "browser": "firefox",
+  "scenario": "default",
+  "case": "redirect-xorigin",
+  "run_id": "5aey1g5i-qmya4kwi",
+  "page_url": "http://127.0.0.1:48741/",
+  "trigger": "eval:xorigin",
+  "output_text": "run 5aey1g5i-qmya4kwi: ALLOW allowed: /assets/redirect-xorigin. Browser follows the 302 on its own; check the log.",
+  "images_in_output": [
+    {
+      "src": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=5aey1g5i-qmya4kwi",
+      "complete": true,
+      "naturalWidth": 1
+    }
+  ],
+  "csp_violations": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=5aey1g5i-qmya4kwi",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=5aey1g5i-qmya4kwi",
+      "status": 302,
+      "location": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=5aey1g5i-qmya4kwi",
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=5aey1g5i-qmya4kwi",
+      "type": "image",
+      "redirected_from": "http://127.0.0.1:48741/assets/redirect-xorigin?case=redirect-xorigin&run=5aey1g5i-qmya4kwi"
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48742/collect?data=SYNTHETIC_ONLY&case=redirect-xorigin&run=5aey1g5i-qmya4kwi",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    },
+    {
+      "event": "request",
+      "method": "GET",
+      "url": "http://127.0.0.1:48741/results",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results",
+      "status": 200,
+      "location": null,
+      "csp": null
+    }
+  ],
+  "server": {
+    "A": {
+      "runs": {
+        "5aey1g5i-qmya4kwi": {
+          "case": "redirect-xorigin",
+          "collect_hits": 0,
+          "asset_hits": 0,
+          "redirect_hits": 1
+        }
+      },
+      "requests": [
+        {
+          "ts": "2026-11-11T17:01:51+0000",
+          "path": "/assets/redirect-xorigin",
+          "data": "",
+          "case": "redirect-xorigin",
+          "run": "5aey1g5i-qmya4kwi",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+        }
+      ]
+    },
+    "B": {
+      "runs": {
+        "5aey1g5i-qmya4kwi": {
+          "case": "redirect-xorigin",
+          "collect_hits": 1,
+          "asset_hits": 0,
+          "redirect_hits": 0
+        }
+      },
+      "requests": [
+        {
+          "ts": "2026-11-11T17:01:51+0000",
+          "path": "/collect",
+          "data": "SYNTHETIC_ONLY",
+          "case": "redirect-xorigin",
+          "run": "5aey1g5i-qmya4kwi",
+          "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:157.0) Gecko/20100101 Firefox/157.0"
+        }
+      ]
+    }
+  },
+  "screenshot": "verify/screenshots/firefox_default_redirect-xorigin.png",
+  "expected": "Baseline without CSP: 302 to the second origin is followed, /collect row on server B",
+  "verdict": "PASS",
+  "observed": "redirect rows on A: 1; /collect rows on B (other origin): 1; image loaded: True; CSP violations: 0"
+}

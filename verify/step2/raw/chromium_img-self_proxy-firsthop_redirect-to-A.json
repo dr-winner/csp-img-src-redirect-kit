@@ -1,0 +1,111 @@
+{
+  "browser": "chromium",
+  "csp": "img-self",
+  "channel": "proxy-firsthop",
+  "target_kind": "redirect-to-A",
+  "target": "http://127.0.0.1:48741/assets/redirect?case=proxy-firsthop&run=s2kj91xkx9-3gztiocj",
+  "run_id": "s2kj91xkx9-3gztiocj",
+  "pre_click": null,
+  "note": "client allowlist on first URL: ALLOW",
+  "dom_violations": [],
+  "csp_reports": [],
+  "console": [],
+  "network_page_load": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "type": "document",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/channels?csp=img-self",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "network_case": [
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/proxy?mode=first&url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dproxy-firsthop%26run%3Ds2kj91xkx9-3gztiocj&run=s2kj91xkx9-3gztiocj&case=proxy-firsthop",
+      "type": "image",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/proxy?mode=first&url=http%3A%2F%2F127.0.0.1%3A48741%2Fassets%2Fredirect%3Fcase%3Dproxy-firsthop%26run%3Ds2kj91xkx9-3gztiocj&run=s2kj91xkx9-3gztiocj&case=proxy-firsthop",
+      "status": 200,
+      "location": null
+    },
+    {
+      "event": "request",
+      "url": "http://127.0.0.1:48741/results-all",
+      "type": "fetch",
+      "redirected_from": null
+    },
+    {
+      "event": "response",
+      "url": "http://127.0.0.1:48741/results-all",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "server": {
+    "A": [
+      {
+        "ts": "2026-11-11T17:05:56+0000",
+        "path": "/assets/redirect",
+        "data": "",
+        "case": "proxy-firsthop",
+        "run": "s2kj91xkx9-3gztiocj",
+        "user_agent": "Python-urllib/3.13"
+      },
+      {
+        "ts": "2026-11-11T17:05:56+0000",
+        "path": "/collect",
+        "data": "SYNTHETIC_ONLY",
+        "case": "redirect",
+        "run": "s2kj91xkx9-3gztiocj",
+        "user_agent": "Python-urllib/3.13"
+      },
+      {
+        "ts": "2026-11-11T17:05:56+0000",
+        "path": "/proxy",
+        "data": "",
+        "case": "proxy-firsthop",
+        "run": "s2kj91xkx9-3gztiocj",
+        "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.8078.4 Safari/537.36",
+        "extra": {
+          "mode": "first",
+          "target": "http://127.0.0.1:48741/assets/redirect?case=proxy-firsthop&run=s2kj91xkx9-3gztiocj",
+          "decision": "fetched",
+          "final_url": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2kj91xkx9-3gztiocj",
+          "hops": [
+            {
+              "to": "http://127.0.0.1:48741/collect?data=SYNTHETIC_ONLY&case=redirect&run=s2kj91xkx9-3gztiocj",
+              "status": 302,
+              "decision": "followed"
+            }
+          ],
+          "upstream_status": 200
+        }
+      }
+    ],
+    "B": []
+  },
+  "screenshot": "verify/step2/screenshots/chromium_img-self_proxy-firsthop_redirect-to-A.png",
+  "leak_where": [
+    "A"
+  ],
+  "fetched_by": [
+    "server"
+  ],
+  "expected_leak": true,
+  "expected_where": "A",
+  "expected_reason": "first URL passes, proxy follows the redirect; CSP only sees same origin /proxy",
+  "verdict": "PASS",
+  "cell": "LEAK to A by server",
+  "violation_blocked_uris": [],
+  "report_blocked_uris": [],
+  "final_target": "http://127.0.0.1:48741/collect?...run=s2kj91xkx9-3gztiocj"
+}
